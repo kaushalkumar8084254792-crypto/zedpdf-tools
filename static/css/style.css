@@ -1428,6 +1428,58 @@ body {
   font-weight: 600;
 }
 
+/* Tool Page Header & Workspace Container */
+.tool-workspace-container {
+  max-width: 980px;
+  margin: 18px auto 40px;
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+}
+.tool-header-card {
+  text-align: center;
+  margin-bottom: 24px;
+  padding: 18px 20px 6px;
+}
+.tool-badge-lg {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 14px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+.tool-main-h1 {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+  margin-bottom: 10px;
+}
+.tool-main-desc {
+  font-size: 16px;
+  color: var(--text-muted);
+  max-width: 720px;
+  margin: 0 auto 16px;
+  line-height: 1.6;
+}
+.workspace-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 28px 30px;
+  box-shadow: var(--shadow-md);
+}
+@media (max-width: 640px) {
+  .tool-main-h1 { font-size: 24px; }
+  .workspace-card { padding: 18px 16px; }
+}
+
 /* Tool Guide Article & Below-the-fold content */
 .tool-guide-section {
   max-width: 920px;

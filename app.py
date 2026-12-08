@@ -769,6 +769,15 @@ def blog_post(slug):
     )
 
 
+@app.route('/favicon.ico')
+def favicon():
+    return send_from_directory(
+        os.path.join(app.root_path, 'static', 'img'),
+        'favicon.svg',
+        mimetype='image/svg+xml'
+    )
+
+
 @app.route('/robots.txt')
 def robots_txt():
     domain = get_site_domain()
@@ -869,7 +878,9 @@ HELP_PAGE_MAP = {
 @app.route('/<path:tool_path>')
 def direct_tool_route(tool_path):
     tool_path = tool_path.strip('/')
-    if tool_path in ('favicon.ico',) or tool_path.startswith('api/') or tool_path.startswith('static/'):
+    if tool_path == 'favicon.ico':
+        return favicon()
+    if tool_path.startswith('api/') or tool_path.startswith('static/'):
         abort(404)
     if tool_path == 'robots.txt':
         return robots_txt()
