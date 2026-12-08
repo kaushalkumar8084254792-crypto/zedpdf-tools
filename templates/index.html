@@ -1,41 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ current_lang|default('en') }}" dir="{{ html_dir|default('ltr') }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="7f5ekbTkKFBUmI8huMrdL-UE0iq8Cs-cUpvocJmwyv0" />
-  <title>All-in-One Free PDF Tools | 100% Free - 500 to 1000+ Pages Without Sign In</title>
-  <meta name="description" content="100% Free online PDF tools with no sign-in or page limits! Translate 500-page books, merge, split, compress, convert, edit, OCR, watermark, and sign PDFs instantly.">
+  <title>{% if ui and current_lang != 'en' %}{{ ui.brand_title }} - {{ ui.hero_title }}{% else %}All-in-One Free PDF Tools | 100% Free - 500 to 1000+ Pages Without Sign In{% endif %}</title>
+  <meta name="description" content="{% if ui and current_lang != 'en' %}{{ ui.hero_subtitle }}{% else %}100% Free online PDF tools with no sign-in or page limits! Translate 500-page books, merge, split, compress, convert, edit, OCR, watermark, and sign PDFs instantly.{% endif %}">
   <meta name="keywords" content="PDF tools free, translate 500 page PDF, merge PDF, split PDF, compress PDF, PDF to Word, convert PDF, edit PDF, free PDF without login">
   
   <!-- Multilingual SEO hreflang tags -->
-  <link rel="alternate" hreflang="en" href="/?lang=en" />
-  <link rel="alternate" hreflang="hi" href="/?lang=hi" />
-  <link rel="alternate" hreflang="es" href="/?lang=es" />
-  <link rel="alternate" hreflang="fr" href="/?lang=fr" />
-  <link rel="alternate" hreflang="de" href="/?lang=de" />
-  <link rel="alternate" hreflang="it" href="/?lang=it" />
-  <link rel="alternate" hreflang="pt" href="/?lang=pt" />
-  <link rel="alternate" hreflang="ru" href="/?lang=ru" />
-  <link rel="alternate" hreflang="ja" href="/?lang=ja" />
-  <link rel="alternate" hreflang="ko" href="/?lang=ko" />
-  <link rel="alternate" hreflang="zh-CN" href="/?lang=zh-cn" />
-  <link rel="alternate" hreflang="zh-TW" href="/?lang=zh-tw" />
-  <link rel="alternate" hreflang="ar" href="/?lang=ar" />
-  <link rel="alternate" hreflang="bn" href="/?lang=bn" />
-  <link rel="alternate" hreflang="ur" href="/?lang=ur" />
-  <link rel="alternate" hreflang="tr" href="/?lang=tr" />
-  <link rel="alternate" hreflang="vi" href="/?lang=vi" />
-  <link rel="alternate" hreflang="id" href="/?lang=id" />
-  <link rel="alternate" hreflang="pl" href="/?lang=pl" />
-  <link rel="alternate" hreflang="nl" href="/?lang=nl" />
-  <link rel="alternate" hreflang="sv" href="/?lang=sv" />
-  <link rel="alternate" hreflang="th" href="/?lang=th" />
-  <link rel="alternate" hreflang="el" href="/?lang=el" />
-  <link rel="alternate" hreflang="he" href="/?lang=he" />
-  <link rel="alternate" hreflang="sw" href="/?lang=sw" />
-  <link rel="alternate" hreflang="x-default" href="/" />
-  <link rel="canonical" href="{{ site_domain }}/" />
+  <link rel="alternate" hreflang="en" href="{{ site_domain }}/" />
+  <link rel="alternate" hreflang="hi" href="{{ site_domain }}/hi" />
+  <link rel="alternate" hreflang="es" href="{{ site_domain }}/es" />
+  <link rel="alternate" hreflang="fr" href="{{ site_domain }}/fr" />
+  <link rel="alternate" hreflang="de" href="{{ site_domain }}/de" />
+  <link rel="alternate" hreflang="it" href="{{ site_domain }}/it" />
+  <link rel="alternate" hreflang="pt" href="{{ site_domain }}/pt" />
+  <link rel="alternate" hreflang="ru" href="{{ site_domain }}/ru" />
+  <link rel="alternate" hreflang="ja" href="{{ site_domain }}/ja" />
+  <link rel="alternate" hreflang="ko" href="{{ site_domain }}/ko" />
+  <link rel="alternate" hreflang="zh-CN" href="{{ site_domain }}/zh-cn" />
+  <link rel="alternate" hreflang="zh-TW" href="{{ site_domain }}/zh-tw" />
+  <link rel="alternate" hreflang="ar" href="{{ site_domain }}/ar" />
+  <link rel="alternate" hreflang="bn" href="{{ site_domain }}/bn" />
+  <link rel="alternate" hreflang="ur" href="{{ site_domain }}/ur" />
+  <link rel="alternate" hreflang="tr" href="{{ site_domain }}/tr" />
+  <link rel="alternate" hreflang="vi" href="{{ site_domain }}/vi" />
+  <link rel="alternate" hreflang="id" href="{{ site_domain }}/id" />
+  <link rel="alternate" hreflang="pl" href="{{ site_domain }}/pl" />
+  <link rel="alternate" hreflang="nl" href="{{ site_domain }}/nl" />
+  <link rel="alternate" hreflang="sv" href="{{ site_domain }}/sv" />
+  <link rel="alternate" hreflang="th" href="{{ site_domain }}/th" />
+  <link rel="alternate" hreflang="el" href="{{ site_domain }}/el" />
+  <link rel="alternate" hreflang="he" href="{{ site_domain }}/he" />
+  <link rel="alternate" hreflang="sw" href="{{ site_domain }}/sw" />
+  <link rel="alternate" hreflang="x-default" href="{{ site_domain }}/" />
+  <link rel="canonical" href="{{ canonical_url|default(site_domain + '/') }}" />
 
   <!-- Schema.org JSON-LD Unified @graph -->
   <script type="application/ld+json">
@@ -310,34 +310,34 @@
         <!-- 25 Language Switcher -->
         <div class="lang-selector">
           <button class="lang-btn" id="lang-select-btn">
-            🌐 <span id="current-lang-text">EN</span> ▾
+            🌐 <span id="current-lang-text">{{ (current_lang|default('en')).upper() }}</span> ▾
           </button>
           <div class="lang-dropdown" id="lang-dropdown-menu">
-            <a href="#" data-lang="en">English (US)</a>
-            <a href="#" data-lang="hi">हिन्दी (Hindi)</a>
-            <a href="#" data-lang="es">Español (Spanish)</a>
-            <a href="#" data-lang="fr">Français (French)</a>
-            <a href="#" data-lang="de">Deutsch (German)</a>
-            <a href="#" data-lang="it">Italiano (Italian)</a>
-            <a href="#" data-lang="pt">Português (Portuguese)</a>
-            <a href="#" data-lang="ru">Русский (Russian)</a>
-            <a href="#" data-lang="ja">日本語 (Japanese)</a>
-            <a href="#" data-lang="ko">한국어 (Korean)</a>
-            <a href="#" data-lang="zh-cn">中文 (简体)</a>
-            <a href="#" data-lang="zh-tw">中文 (繁體)</a>
-            <a href="#" data-lang="ar">العربية (Arabic)</a>
-            <a href="#" data-lang="bn">বাংলা (Bengali)</a>
-            <a href="#" data-lang="ur">اردو (Urdu)</a>
-            <a href="#" data-lang="tr">Türkçe (Turkish)</a>
-            <a href="#" data-lang="vi">Tiếng Việt (Vietnamese)</a>
-            <a href="#" data-lang="id">Bahasa Indonesia</a>
-            <a href="#" data-lang="pl">Polski (Polish)</a>
-            <a href="#" data-lang="nl">Nederlands (Dutch)</a>
-            <a href="#" data-lang="sv">Svenska (Swedish)</a>
-            <a href="#" data-lang="th">ภาษาไทย (Thai)</a>
-            <a href="#" data-lang="el">Ελληνικά (Greek)</a>
-            <a href="#" data-lang="he">עברית (Hebrew)</a>
-            <a href="#" data-lang="sw">Kiswahili (Swahili)</a>
+            <a href="/" data-lang="en">English (US)</a>
+            <a href="/hi" data-lang="hi">हिन्दी (Hindi)</a>
+            <a href="/es" data-lang="es">Español (Spanish)</a>
+            <a href="/fr" data-lang="fr">Français (French)</a>
+            <a href="/de" data-lang="de">Deutsch (German)</a>
+            <a href="/it" data-lang="it">Italiano (Italian)</a>
+            <a href="/pt" data-lang="pt">Português (Portuguese)</a>
+            <a href="/ru" data-lang="ru">Русский (Russian)</a>
+            <a href="/ja" data-lang="ja">日本語 (Japanese)</a>
+            <a href="/ko" data-lang="ko">한국어 (Korean)</a>
+            <a href="/zh-cn" data-lang="zh-cn">中文 (简体)</a>
+            <a href="/zh-tw" data-lang="zh-tw">中文 (繁體)</a>
+            <a href="/ar" data-lang="ar">العربية (Arabic)</a>
+            <a href="/bn" data-lang="bn">বাংলা (Bengali)</a>
+            <a href="/ur" data-lang="ur">اردو (Urdu)</a>
+            <a href="/tr" data-lang="tr">Türkçe (Turkish)</a>
+            <a href="/vi" data-lang="vi">Tiếng Việt (Vietnamese)</a>
+            <a href="/id" data-lang="id">Bahasa Indonesia</a>
+            <a href="/pl" data-lang="pl">Polski (Polish)</a>
+            <a href="/nl" data-lang="nl">Nederlands (Dutch)</a>
+            <a href="/sv" data-lang="sv">Svenska (Swedish)</a>
+            <a href="/th" data-lang="th">ภาษาไทย (Thai)</a>
+            <a href="/el" data-lang="el">Ελληνικά (Greek)</a>
+            <a href="/he" data-lang="he">עברית (Hebrew)</a>
+            <a href="/sw" data-lang="sw">Kiswahili (Swahili)</a>
           </div>
         </div>
 
@@ -346,7 +346,7 @@
           <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
             <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
           </svg>
-          <span data-i18n="badge_nosignin">No Sign In Required</span>
+          <span data-i18n="badge_nosignin">{{ ui.badge_nosignin if ui else 'No Sign In Required' }}</span>
         </span>
       </div>
     </nav>
@@ -358,17 +358,17 @@
     
     <div class="home-title">
       <h1 class="home-title__title" data-i18n="hero_title">
-        Every tool you need to work with PDFs in one place
+        {{ ui.hero_title if ui else 'Every tool you need to work with PDFs in one place' }}
       </h1>
       <h2 class="home-title__subtitle" data-i18n="hero_subtitle">
-        100% FREE without registration, subscription, or page limits! Works on 500 to 1000+ page books. Merge, split, compress, convert, translate, and sign PDFs with zero restrictions.
+        {{ ui.hero_subtitle if ui else '100% FREE without registration, subscription, or page limits! Works on 500 to 1000+ page books. Merge, split, compress, convert, translate, and sign PDFs with zero restrictions.' }}
       </h2>
 
       <div class="capacity-badges">
-        <span class="cap-badge"><i>✓</i> <span data-i18n="badge_unlimited">500 - 1000+ Pages Supported</span></span>
-        <span class="cap-badge"><i>✓</i> <span data-i18n="badge_free">100% Free Forever</span></span>
-        <span class="cap-badge"><i>✓</i> <span data-i18n="badge_nosignin">No Login or Sign-up</span></span>
-        <span class="cap-badge"><i>✓</i> <span data-i18n="badge_secure">Bank-Grade Privacy</span></span>
+        <span class="cap-badge"><i>✓</i> <span data-i18n="badge_unlimited">{{ ui.badge_unlimited if ui else '500 - 1000+ Pages Supported' }}</span></span>
+        <span class="cap-badge"><i>✓</i> <span data-i18n="badge_free">{{ ui.badge_free if ui else '100% Free Forever' }}</span></span>
+        <span class="cap-badge"><i>✓</i> <span data-i18n="badge_nosignin">{{ ui.badge_nosignin if ui else 'No Login or Sign-up' }}</span></span>
+        <span class="cap-badge"><i>✓</i> <span data-i18n="badge_secure">{{ ui.badge_secure if ui else 'Bank-Grade Privacy' }}</span></span>
       </div>
     </div>
 
@@ -376,17 +376,17 @@
     <div class="tools-controls" id="tools-section">
       <div class="search-box-wrap">
         <span class="search-icon">🔍</span>
-        <input type="text" class="search-box" id="search-tools-input" placeholder="Search any PDF tool (e.g. merge, compress, translate, sign, protect)..." data-i18n="search_placeholder">
+        <input type="text" class="search-box" id="search-tools-input" placeholder="{{ ui.search_placeholder if ui else 'Search any PDF tool (e.g. merge, compress, translate, sign, protect)...' }}" data-i18n="search_placeholder">
       </div>
 
       <div class="tools__filter">
-        <div class="tag active" data-filter="all" data-i18n="cat_all">All Tools</div>
-        <div class="tag" data-filter="organize" data-i18n="cat_organize">Organize PDF</div>
-        <div class="tag" data-filter="optimize" data-i18n="cat_optimize">Optimize PDF</div>
-        <div class="tag" data-filter="convert" data-i18n="cat_convert">Convert PDF</div>
-        <div class="tag" data-filter="edit" data-i18n="cat_edit">Edit PDF</div>
-        <div class="tag" data-filter="security" data-i18n="cat_security">PDF Security</div>
-        <div class="tag" data-filter="intelligence" data-i18n="cat_intelligence">PDF Intelligence</div>
+        <div class="tag active" data-filter="all" data-i18n="cat_all">{{ ui.cat_all if ui else 'All Tools' }}</div>
+        <div class="tag" data-filter="organize" data-i18n="cat_organize">{{ ui.cat_organize if ui else 'Organize PDF' }}</div>
+        <div class="tag" data-filter="optimize" data-i18n="cat_optimize">{{ ui.cat_optimize if ui else 'Optimize PDF' }}</div>
+        <div class="tag" data-filter="convert" data-i18n="cat_convert">{{ ui.cat_convert if ui else 'Convert PDF' }}</div>
+        <div class="tag" data-filter="edit" data-i18n="cat_edit">{{ ui.cat_edit if ui else 'Edit PDF' }}</div>
+        <div class="tag" data-filter="security" data-i18n="cat_security">{{ ui.cat_security if ui else 'PDF Security' }}</div>
+        <div class="tag" data-filter="intelligence" data-i18n="cat_intelligence">{{ ui.cat_intelligence if ui else 'PDF Intelligence' }}</div>
       </div>
     </div>
 

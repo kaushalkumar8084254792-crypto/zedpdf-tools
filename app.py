@@ -6,13 +6,14 @@ import os
 import time
 import uuid
 import json
-from flask import Flask, render_template, request, jsonify, send_file, send_from_directory, abort, Response
+from flask import Flask, render_template, request, jsonify, send_file, send_from_directory, abort, Response, redirect
 from werkzeug.utils import secure_filename
 from werkzeug.middleware.proxy_fix import ProxyFix
 
 from engine.seo_content import (
     get_tool_seo_data, BLOG_ARTICLES, BLOG_BY_SLUG, LEGAL_PAGES_DATA, SITE_DOMAIN
 )
+from engine.i18n_data import I18N_DATA, RTL_LANGS, SUPPORTED_UI_LANGS
 
 from engine.pdf_core import (
     merge_pdfs, split_pdf, remove_pages, extract_pages,
@@ -200,13 +201,29 @@ for alias, target in SLUG_ALIASES.items():
 TOOLS_BY_ID = {t["id"]: t for t in TOOLS_CATALOG}
 
 
-@app.route('/')
-def index():
+def render_localized_home(lang_code='en'):
+    code = (lang_code or 'en').lower()
+    if code not in I18N_DATA:
+        code = 'en'
+    domain = get_site_domain()
+    canonical = f"{domain}/" if code == 'en' else f"{domain}/{code}"
     return render_template(
         'index.html',
         tools=TOOLS_CATALOG,
-        languages=SUPPORTED_LANGUAGES
+        languages=SUPPORTED_LANGUAGES,
+        current_lang=code,
+        html_dir='rtl' if code in RTL_LANGS else 'ltr',
+        ui=I18N_DATA.get(code, I18N_DATA['en']),
+        canonical_url=canonical
     )
+
+
+@app.route('/')
+def index():
+    q_lang = request.args.get('lang', '').strip().lower()
+    if q_lang and q_lang in I18N_DATA and q_lang != 'en':
+        return redirect(f"/{q_lang}", code=301)
+    return render_localized_home('en')
 
 
 @app.route('/tool/<slug>')
@@ -773,10 +790,30 @@ def robots_txt():
 def sitemap_xml():
     domain = get_site_domain()
     now_str = time.strftime('%Y-%m-%d')
-    urls = [
-        {"loc": f"{domain}/", "priority": "1.0", "changefreq": "daily", "lastmod": now_str},
-        {"loc": f"{domain}/blog", "priority": "0.8", "changefreq": "daily", "lastmod": now_str},
+    alt_links = [
+        ("x-default", f"{domain}/"),
+        ("en", f"{domain}/"),
     ]
+    for lang in SUPPORTED_UI_LANGS:
+        if lang != 'en':
+            hreflang = "zh-CN" if lang == "zh-cn" else ("zh-TW" if lang == "zh-tw" else lang)
+            alt_links.append((hreflang, f"{domain}/{lang}"))
+
+    urls = [
+        {"loc": f"{domain}/", "priority": "1.0", "changefreq": "daily", "lastmod": now_str, "alternates": alt_links},
+    ]
+    # Add all 24 real localized homepage hubs (server-rendered 200 OK with hreflang & self canonical)
+    for lang in SUPPORTED_UI_LANGS:
+        if lang != 'en':
+            urls.append({
+                "loc": f"{domain}/{lang}",
+                "priority": "0.9",
+                "changefreq": "daily",
+                "lastmod": now_str,
+                "alternates": alt_links,
+            })
+
+    urls.append({"loc": f"{domain}/blog", "priority": "0.8", "changefreq": "daily", "lastmod": now_str})
     for legal_slug in LEGAL_PAGES_DATA.keys():
         urls.append({
             "loc": f"{domain}/{legal_slug}",
@@ -801,7 +838,7 @@ def sitemap_xml():
 
     xml_lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xhtml="http://www.w3.org/1999/xhtml" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">'
     ]
     for u in urls:
         xml_lines.append("  <url>")
@@ -809,14 +846,29 @@ def sitemap_xml():
         xml_lines.append(f"    <lastmod>{u['lastmod']}</lastmod>")
         xml_lines.append(f"    <changefreq>{u['changefreq']}</changefreq>")
         xml_lines.append(f"    <priority>{u['priority']}</priority>")
+        for hl, hurl in u.get("alternates", []):
+            xml_lines.append(f'    <xhtml:link rel="alternate" hreflang="{hl}" href="{hurl}"/>')
         xml_lines.append("  </url>")
     xml_lines.append('</urlset>')
     return Response("\n".join(xml_lines), mimetype='application/xml')
 
 
-# Direct route for iLovePDF-style URLs and direct clean slugs (e.g. /merge-pdf, /split-pdf, /merge_pdf, etc.)
+HELP_PAGE_MAP = {
+    "help/about": "/about",
+    "help/faq": "/faq",
+    "help/privacy": "/privacy",
+    "help/terms": "/terms",
+    "help/cookies": "/cookies",
+    "help/legal": "/disclaimer",
+    "help/security": "/privacy",
+    "help/documentation": "/blog",
+}
+
+
+# Direct route for language pages, help aliases, and iLovePDF-style tool URLs
 @app.route('/<path:tool_path>')
 def direct_tool_route(tool_path):
+    tool_path = tool_path.strip('/')
     if tool_path in ('favicon.ico',) or tool_path.startswith('api/') or tool_path.startswith('static/'):
         abort(404)
     if tool_path == 'robots.txt':
@@ -825,10 +877,29 @@ def direct_tool_route(tool_path):
         return sitemap_xml()
     if tool_path in LEGAL_PAGES_DATA:
         return legal_pages_route()
+    if tool_path in HELP_PAGE_MAP:
+        return redirect(HELP_PAGE_MAP[tool_path], code=301)
     if tool_path == 'blog':
         return blog_index()
     if tool_path.startswith('blog/'):
         return blog_post(tool_path[5:])
+
+    # Language-prefixed routes: /hi, /es, /hi/merge_pdf, /hi/tool/merge-pdf, etc.
+    lower_path = tool_path.lower()
+    if lower_path in I18N_DATA:
+        if lower_path == 'en':
+            return redirect('/', code=301)
+        return render_localized_home(lower_path)
+    if '/' in lower_path:
+        first_seg, rest = lower_path.split('/', 1)
+        if first_seg in I18N_DATA:
+            if rest.startswith('tool/'):
+                rest = rest[5:]
+            if rest in HELP_PAGE_MAP:
+                return redirect(HELP_PAGE_MAP[rest], code=301)
+            if rest in LEGAL_PAGES_DATA:
+                return redirect(f"/{rest}", code=301)
+            tool_path = rest
 
     clean = tool_path.strip('/').replace('_', '-')
     tool = TOOLS_BY_SLUG.get(tool_path) or TOOLS_BY_SLUG.get(clean) or TOOLS_BY_ID.get(tool_path) or TOOLS_BY_ID.get(clean)

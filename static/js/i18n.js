@@ -631,7 +631,16 @@ const I18N_DICTIONARY = {
   }
 };
 
-let currentLang = localStorage.getItem("pdf_tool_lang") || "en";
+const pathFirstSeg = window.location.pathname.split("/").filter(Boolean)[0] || "";
+const urlLangParam = new URLSearchParams(window.location.search).get("lang");
+const docLangAttr = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+let currentLang = I18N_DICTIONARY[pathFirstSeg]
+  ? pathFirstSeg
+  : (I18N_DICTIONARY[urlLangParam]
+    ? urlLangParam
+    : (I18N_DICTIONARY[docLangAttr] && docLangAttr !== "en"
+      ? docLangAttr
+      : (localStorage.getItem("pdf_tool_lang") || "en")));
 
 function setLanguage(langCode) {
   if (!I18N_DICTIONARY[langCode]) {
