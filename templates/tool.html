@@ -8,7 +8,7 @@
   <title>{{ seo.title }}</title>
   <meta name="description" content="{{ seo.meta_desc }}">
   <link rel="canonical" href="{{ site_domain }}/tool/{{ tool.slug }}">
-  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/style.css?v=20261210">
 
   <!-- OpenGraph Metadata -->
   <meta property="og:title" content="{{ seo.title }}">
@@ -85,9 +85,7 @@
   <!-- Top Navigation Header -->
   <header class="header">
     <nav>
-      <a href="/" class="brand-link" style="text-decoration:none; font-weight:800; font-size:20px; color:var(--text-main); display:flex; align-items:center; gap:8px;">
-        <span style="color:var(--primary);">📄</span> Free PDF Tools
-      </a>
+      {% include 'partials/nav_brand.html' %}
 
       <div class="menu nav-menu-main">
         <ul class="nav-main-list">
@@ -148,9 +146,11 @@
       <div class="nav-actions">
         <button class="theme-toggle-btn" id="theme-toggle" title="Toggle Theme">🌙</button>
         <a href="/" class="btn-guest">All 48 Tools</a>
+        {% include 'partials/mobile_dots_btn.html' %}
       </div>
     </nav>
   </header>
+  {% include 'partials/mobile_drawer.html' %}
 
   <div class="pattern-bg"></div>
 
@@ -419,8 +419,8 @@
     </div>
   </footer>
 
-  <script src="/static/js/i18n.js"></script>
-  <script src="/static/js/app.js"></script>
+  <script src="/static/js/i18n.js?v=20261210"></script>
+  <script src="/static/js/app.js?v=20261210"></script>
   <script>
     const CURRENT_TOOL = {{ tool|tojson }};
     document.addEventListener("DOMContentLoaded", () => {

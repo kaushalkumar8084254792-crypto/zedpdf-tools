@@ -1,0 +1,113 @@
+<!-- Mobile Full-Screen Categorized Navigation Drawer (All Pages) -->
+<div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
+  <div class="mobile-drawer-topbar">
+    <a href="/" class="brand-zedpdf" onclick="closeMobileDrawer()">
+      <img src="/static/img/favicon.svg" alt="ZedPDF Logo" class="brand-logo-svg" width="28" height="28">
+      <span class="brand-zed-text">Zed<span class="brand-pdf-accent">PDF</span></span>
+      <span class="badge-free">100% FREE</span>
+    </a>
+    <button type="button" class="mobile-drawer-close" id="mobile-drawer-close" onclick="closeMobileDrawer()" aria-label="Close menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <div class="mobile-drawer-body">
+    <div class="mobile-drawer-group">
+      <div class="mobile-drawer-cat-title">ORGANIZE PDF</div>
+      <ul class="mobile-drawer-list">
+        {% for t in nav_tools if 'organize' in t.category %}
+        <li>
+          <a href="/tool/{{ t.slug }}" class="mobile-drawer-link" onclick="closeMobileDrawer(); openDirectTool(event, '{{ t.id }}');">
+            <span class="mobile-drawer-icon" style="background: {{ t.color }};">📄</span>
+            <span>{{ t.name }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="mobile-drawer-group">
+      <div class="mobile-drawer-cat-title">OPTIMIZE PDF</div>
+      <ul class="mobile-drawer-list">
+        {% for t in nav_tools if 'optimize' in t.category %}
+        <li>
+          <a href="/tool/{{ t.slug }}" class="mobile-drawer-link" onclick="closeMobileDrawer(); openDirectTool(event, '{{ t.id }}');">
+            <span class="mobile-drawer-icon" style="background: {{ t.color }};">⚡</span>
+            <span>{{ t.name }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="mobile-drawer-group">
+      <div class="mobile-drawer-cat-title">CONVERT PDF</div>
+      <ul class="mobile-drawer-list">
+        {% for t in nav_tools if 'convert' in t.category %}
+        <li>
+          <a href="/tool/{{ t.slug }}" class="mobile-drawer-link" onclick="closeMobileDrawer(); openDirectTool(event, '{{ t.id }}');">
+            <span class="mobile-drawer-icon" style="background: {{ t.color }};">🔄</span>
+            <span>{{ t.name }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="mobile-drawer-group">
+      <div class="mobile-drawer-cat-title">EDIT PDF</div>
+      <ul class="mobile-drawer-list">
+        {% for t in nav_tools if 'edit' in t.category and 'organize' not in t.category %}
+        <li>
+          <a href="/tool/{{ t.slug }}" class="mobile-drawer-link" onclick="closeMobileDrawer(); openDirectTool(event, '{{ t.id }}');">
+            <span class="mobile-drawer-icon" style="background: {{ t.color }};">✏️</span>
+            <span>{{ t.name }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="mobile-drawer-group">
+      <div class="mobile-drawer-cat-title">PDF SECURITY</div>
+      <ul class="mobile-drawer-list">
+        {% for t in nav_tools if 'security' in t.category %}
+        <li>
+          <a href="/tool/{{ t.slug }}" class="mobile-drawer-link" onclick="closeMobileDrawer(); openDirectTool(event, '{{ t.id }}');">
+            <span class="mobile-drawer-icon" style="background: {{ t.color }};">🔒</span>
+            <span>{{ t.name }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="mobile-drawer-group">
+      <div class="mobile-drawer-cat-title">PDF INTELLIGENCE (AI)</div>
+      <ul class="mobile-drawer-list">
+        {% for t in nav_tools if 'intelligence' in t.category %}
+        <li>
+          <a href="/tool/{{ t.slug }}" class="mobile-drawer-link" onclick="closeMobileDrawer(); openDirectTool(event, '{{ t.id }}');">
+            <span class="mobile-drawer-icon" style="background: {{ t.color }};">✨</span>
+            <span>{{ t.name }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="mobile-drawer-group">
+      <div class="mobile-drawer-cat-title">RESOURCES &amp; HELP</div>
+      <ul class="mobile-drawer-list">
+        <li><a href="/blog" class="mobile-drawer-link"><span class="mobile-drawer-icon" style="background:#4A7AAB;">📚</span><span>Editorial Guides</span></a></li>
+        <li><a href="/faq" class="mobile-drawer-link"><span class="mobile-drawer-icon" style="background:#5EA162;">❓</span><span>Help Center &amp; FAQ</span></a></li>
+        <li><a href="/about" class="mobile-drawer-link"><span class="mobile-drawer-icon" style="background:#6C757D;">ℹ️</span><span>About ZedPDF</span></a></li>
+        <li><a href="/contact" class="mobile-drawer-link"><span class="mobile-drawer-icon" style="background:#EE6C4D;">✉️</span><span>Contact Support</span></a></li>
+        <li><a href="/privacy" class="mobile-drawer-link"><span class="mobile-drawer-icon" style="background:#33333B;">🛡️</span><span>Privacy &amp; Terms</span></a></li>
+      </ul>
+    </div>
+  </div>
+</div>

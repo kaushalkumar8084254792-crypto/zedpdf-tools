@@ -60,7 +60,7 @@ def get_site_domain():
 
 @app.context_processor
 def inject_site_domain():
-    return {"site_domain": get_site_domain()}
+    return {"site_domain": get_site_domain(), "nav_tools": TOOLS_CATALOG}
 
 # Google Core Web Vitals & Security Headers for Top Ranking
 @app.after_request

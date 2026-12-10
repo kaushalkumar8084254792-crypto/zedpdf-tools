@@ -8,7 +8,7 @@
   <title>{{ page.title }} | Free PDF Tools</title>
   <meta name="description" content="{{ page.meta_desc }}">
   <link rel="canonical" href="{{ site_domain }}/{{ page_slug }}">
-  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/style.css?v=20261210">
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -50,9 +50,7 @@
   <!-- Header -->
   <header class="header">
     <nav>
-      <a href="/" class="brand-link" style="text-decoration:none; font-weight:800; font-size:20px; color:var(--text-main); display:flex; align-items:center; gap:8px;">
-        <span style="color:var(--primary);">📄</span> Free PDF Tools
-      </a>
+      {% include 'partials/nav_brand.html' %}
 
       <div class="menu nav-menu-main">
         <ul class="nav-main-list">
@@ -67,9 +65,11 @@
       <div class="nav-actions">
         <button class="theme-toggle-btn" id="theme-toggle" title="Toggle Theme">🌙</button>
         <a href="/" class="btn-guest">All PDF Tools</a>
+        {% include 'partials/mobile_dots_btn.html' %}
       </div>
     </nav>
   </header>
+  {% include 'partials/mobile_drawer.html' %}
 
   <div class="pattern-bg"></div>
 
@@ -185,6 +185,6 @@
     </div>
   </footer>
 
-  <script src="/static/js/app.js"></script>
+  <script src="/static/js/app.js?v=20261210"></script>
 </body>
 </html>

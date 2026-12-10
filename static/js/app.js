@@ -44,8 +44,23 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     document.querySelectorAll(".nav-item-dropdown").forEach(item => item.classList.remove("active"));
+    closeMobileDrawer();
   }
 });
+
+// Full-screen Categorized Mobile Navigation Drawer
+function toggleMobileDrawer(forceState) {
+  const drawer = document.getElementById("mobile-nav-drawer");
+  if (!drawer) return;
+  const shouldOpen = typeof forceState === "boolean" ? forceState : !drawer.classList.contains("open");
+  drawer.classList.toggle("open", shouldOpen);
+  drawer.setAttribute("aria-hidden", shouldOpen ? "false" : "true");
+  document.body.style.overflow = shouldOpen ? "hidden" : "";
+}
+
+function closeMobileDrawer() {
+  toggleMobileDrawer(false);
+}
 
 // Directly open tool modal or navigate
 function openDirectTool(event, toolIdentifier) {
