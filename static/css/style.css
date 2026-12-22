@@ -1,8 +1,8 @@
 /* All-in-One Free PDF Tools Modern Stylesheet */
 :root {
-  --primary: #EE6C4D;
-  --primary-hover: #D65A3B;
-  --primary-light: #FBE8E2;
+  --primary: #C43716;
+  --primary-hover: #A82D10;
+  --primary-light: #FFF0EC;
   --bg-color: #FAFAFC;
   --card-bg: #FFFFFF;
   --text-main: #33333B;
@@ -144,6 +144,9 @@ body {
 
 .nav-item-link {
   text-decoration: none;
+  background: transparent;
+  border: none;
+  font-family: inherit;
   color: var(--text-main);
   font-weight: 700;
   font-size: 13.5px;
@@ -459,7 +462,7 @@ body {
 }
 
 .btn-guest {
-  background: #EE6C4D;
+  background: var(--primary);
   color: white !important;
   font-weight: 700;
   font-size: 13.5px;
@@ -692,7 +695,7 @@ body {
 
 .badge-hot {
   background: #FBE9E7 !important;
-  color: #D84315 !important;
+  color: #B73110 !important;
 }
 
 /* Modal Workspace */

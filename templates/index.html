@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="7f5ekbTkKFBUmI8huMrdL-UE0iq8Cs-cUpvocJmwyv0" />
   <link rel="icon" type="image/svg+xml" href="/static/img/favicon.svg" />
-  <title>{% if ui and current_lang != 'en' %}{{ ui.brand_title }} - {{ ui.hero_title }}{% else %}All-in-One Free PDF Tools | 100% Free - 500 to 1000+ Pages Without Sign In{% endif %}</title>
+  <title>{% if ui and current_lang != 'en' %}{{ ui.brand_title }} - {{ ui.hero_title }}{% else %}ZedPDF — All-in-One Free PDF Tools | Merge, Split, Compress & Convert 500+ Pages{% endif %}</title>
   <meta name="description" content="{% if ui and current_lang != 'en' %}{{ ui.hero_subtitle }}{% else %}100% Free online PDF tools with no sign-in or page limits! Translate 500-page books, merge, split, compress, convert, edit, OCR, watermark, and sign PDFs instantly.{% endif %}">
   <meta name="keywords" content="PDF tools free, translate 500 page PDF, merge PDF, split PDF, compress PDF, PDF to Word, convert PDF, edit PDF, free PDF without login">
   
@@ -80,7 +80,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/static/css/style.css?v=20261210">
+  <link rel="stylesheet" href="/static/css/style.css?v=20261222">
 </head>
 <body>
 
@@ -103,9 +103,9 @@
 
           <!-- CONVERT PDF (2-COLUMN DROPDOWN) -->
           <li class="nav-item nav-item-dropdown" id="nav-dropdown-convert">
-            <a href="javascript:void(0)" class="nav-item-link nav-dropdown-trigger" onclick="toggleNavDropdown(event, 'nav-dropdown-convert')">
+            <button type="button" class="nav-item-link nav-dropdown-trigger" onclick="toggleNavDropdown(event, 'nav-dropdown-convert')" aria-expanded="false">
               CONVERT PDF <span class="dropdown-chevron">▾</span>
-            </a>
+            </button>
             
             <div class="dropdown-panel dropdown-panel--convert">
               <div class="dropdown-grid-convert">
@@ -208,9 +208,9 @@
 
           <!-- ALL PDF TOOLS (FULL MEGAMENU) -->
           <li class="nav-item nav-item-dropdown nav-item--megamenu" id="nav-dropdown-all">
-            <a href="javascript:void(0)" class="nav-item-link nav-dropdown-trigger" onclick="toggleNavDropdown(event, 'nav-dropdown-all')">
+            <button type="button" class="nav-item-link nav-dropdown-trigger" onclick="toggleNavDropdown(event, 'nav-dropdown-all')" aria-expanded="false">
               ALL PDF TOOLS <span class="dropdown-chevron">▾</span>
-            </a>
+            </button>
 
             <div class="dropdown-panel dropdown-panel--megamenu">
               <div class="dropdown-grid-megamenu">
@@ -693,8 +693,8 @@
     </div>
   </footer>
 
-  <script src="/static/js/i18n.js?v=20261210"></script>
-  <script src="/static/js/app.js?v=20261210"></script>
+  <script src="/static/js/i18n.js?v=20261222"></script>
+  <script src="/static/js/app.js?v=20261222"></script>
   <script>
     const ALL_TOOLS_DATA = {{ tools|tojson }};
     function openToolById(id) {

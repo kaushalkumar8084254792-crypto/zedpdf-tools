@@ -29,21 +29,35 @@ function toggleNavDropdown(event, dropdownId) {
   }
   const el = document.getElementById(dropdownId);
   const wasActive = el ? el.classList.contains("active") : false;
-  document.querySelectorAll(".nav-item-dropdown").forEach(item => item.classList.remove("active"));
+  document.querySelectorAll(".nav-item-dropdown").forEach(item => {
+    item.classList.remove("active");
+    const trig = item.querySelector(".nav-dropdown-trigger");
+    if (trig) trig.setAttribute("aria-expanded", "false");
+  });
   if (el && !wasActive) {
     el.classList.add("active");
+    const trig = el.querySelector(".nav-dropdown-trigger");
+    if (trig) trig.setAttribute("aria-expanded", "true");
   }
 }
 
 // Close dropdowns on outside click or escape
 document.addEventListener("click", (e) => {
   if (!e.target.closest(".nav-item-dropdown")) {
-    document.querySelectorAll(".nav-item-dropdown").forEach(item => item.classList.remove("active"));
+    document.querySelectorAll(".nav-item-dropdown").forEach(item => {
+      item.classList.remove("active");
+      const trig = item.querySelector(".nav-dropdown-trigger");
+      if (trig) trig.setAttribute("aria-expanded", "false");
+    });
   }
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
-    document.querySelectorAll(".nav-item-dropdown").forEach(item => item.classList.remove("active"));
+    document.querySelectorAll(".nav-item-dropdown").forEach(item => {
+      item.classList.remove("active");
+      const trig = item.querySelector(".nav-dropdown-trigger");
+      if (trig) trig.setAttribute("aria-expanded", "false");
+    });
     closeMobileDrawer();
   }
 });

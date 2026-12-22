@@ -8,7 +8,7 @@
   <title>{{ seo.title }}</title>
   <meta name="description" content="{{ seo.meta_desc }}">
   <link rel="canonical" href="{{ site_domain }}/tool/{{ tool.slug }}">
-  <link rel="stylesheet" href="/static/css/style.css?v=20261210">
+  <link rel="stylesheet" href="/static/css/style.css?v=20261222">
 
   <!-- OpenGraph Metadata -->
   <meta property="og:title" content="{{ seo.title }}">
@@ -101,9 +101,9 @@
 
           <!-- CONVERT PDF (2-COLUMN DROPDOWN) -->
           <li class="nav-item nav-item-dropdown" id="nav-dropdown-convert">
-            <a href="javascript:void(0)" class="nav-item-link nav-dropdown-trigger" onclick="toggleNavDropdown(event, 'nav-dropdown-convert')">
+            <button type="button" class="nav-item-link nav-dropdown-trigger" onclick="toggleNavDropdown(event, 'nav-dropdown-convert')" aria-expanded="false">
               CONVERT PDF <span class="dropdown-chevron">▾</span>
-            </a>
+            </button>
             
             <div class="dropdown-panel dropdown-panel--convert">
               <div class="dropdown-grid-convert">
@@ -419,8 +419,8 @@
     </div>
   </footer>
 
-  <script src="/static/js/i18n.js?v=20261210"></script>
-  <script src="/static/js/app.js?v=20261210"></script>
+  <script src="/static/js/i18n.js?v=20261222"></script>
+  <script src="/static/js/app.js?v=20261222"></script>
   <script>
     const CURRENT_TOOL = {{ tool|tojson }};
     document.addEventListener("DOMContentLoaded", () => {
